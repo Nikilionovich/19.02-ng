@@ -1,0 +1,122 @@
+.chat-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  height: 500px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #f5f5f5;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* --- СКРОЛЛ --- */
+.chat-wrapper {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+.chat-wrapper::-webkit-scrollbar { width: 6px; }
+.chat-wrapper::-webkit-scrollbar-track { background: transparent; }
+.chat-wrapper::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+.chat-wrapper::-webkit-scrollbar-thumb:hover { background: #a0a0a0; }
+.chat-wrapper { scrollbar-width: thin; scrollbar-color: #c1c1c1 transparent; }
+/* --------------- */
+
+.chat-welcome {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 20px auto;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.chat-input {
+  flex: 0 0 auto;
+  margin: 10px;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 14px;
+  outline: none;
+  flex-shrink: 0;
+}
+.chat-input:focus { border-color: #4a90e2; }
+
+.chat-btn {
+  flex: 0 0 auto;
+  margin: 0 10px 10px auto;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #4a90e2;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chat-btn:hover { background: #357abd; }
+
+/* --- СООБЩЕНИЯ --- */
+.msg-user,
+.msg-bot {
+  margin: 5px 10px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 75%;
+  word-wrap: break-word;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Пользователь (справа) */
+.msg-user {
+  align-self: flex-end;
+  background: #4a90e2;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* Бот (слева) + АВАТАР через CSS */
+.msg-bot {
+  align-self: flex-start;
+  background: #fff;
+  color: #333;
+  border: 1px solid #e0e0e0;
+  border-bottom-left-radius: 4px;
+  
+  /* Делаем контейнер гибким, чтобы картинка встала рядом */
+  display: flex;
+  align-items: flex-start;
+  padding-left: 40px; /* Отступ для аватара внутри */
+}
+
+/* Псевдоэлемент с картинкой */
+.msg-bot::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOdVVME7iBMme9lq8cre7wTbX8SFDMagUx_cTQMFQfqJyc76plPaFF3x1EVisR4urdJXeX2D7ksziqik1dzBzzfHFk0i2yCUPGDxL4mS5y&s=10');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #ddd;
+}
+
+/* Скрываем пустые сообщения */
+.msg-user:empty,
+.msg-bot:empty {
+  display: none;
+}

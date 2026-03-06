@@ -1,0 +1,18 @@
+<div>
+  <span>Первый операнд</span>
+  <input [(ngModel)]="firstoperand" type="number" class=""/>
+  <span>Операция</span>
+  <input [(ngModel)]="operaration">
+  <span>Второй операнд</span>
+  <input [(ngModel)]="secondoperand" type="number"  />
+  <button (click)="addTohistory()">Посчитать</button>
+  <div >
+    <h4>История:</h4>
+   @for( item of arghistory ; track $index){
+    <span> {{ item }}</span> <br>
+
+   }
+     
+
+  </div>
+</div>

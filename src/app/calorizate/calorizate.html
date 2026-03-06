@@ -1,0 +1,53 @@
+ <div class="container">
+        <div class="header">
+            <div class="logo">Burger King</div>
+            <div class="coffee-icon">
+                <span>☕</span>
+                <span>Угостить кофе</span>
+            </div>
+        </div>
+
+        <div class="note">
+            * приведены данные калорийности на 100 грамм продукта.
+        </div>
+
+        <table class="nutrition-table">
+            <thead>
+                <tr>
+                    <th class="sortable">Продукт</th>
+                    <th>Бел, г</th>
+                    <th>Жир, г</th>
+                    <th>Угл, г</th>
+                    <th>Кал, ккал</th>
+                </tr>
+            </thead>
+            @for (item of previewfood; track item.id) {
+                   <div class="product-card">
+    <div class="product-header">
+        <img [src]="item.avatar" class="product-icon">
+        <span class="product-name">{{item.name}}</span>
+    </div>
+    <div class="product-nutrition">
+        <div class="nutrition-item">
+            <span class="nutrition-label">Белки</span>
+            <span class="nutrition-value">{{item.belki}} г</span>
+        </div>
+        <div class="nutrition-item">
+            <span class="nutrition-label">Жиры</span>
+            <span class="nutrition-value">{{item.jiri}} г</span>
+        </div>
+        <div class="nutrition-item">
+            <span class="nutrition-label">Углеводы</span>
+            <span class="nutrition-value">{{item.ugliv}} г</span>
+        </div>
+        <div class="nutrition-item calories">
+            <span class="nutrition-label">Калории</span>
+            <span class="nutrition-value">{{item.kkal}} ккал</span>
+        </div>
+    </div>
+    <div class="product-note">на 100 г продукта</div>
+</div>
+            }
+        
+        </table>
+    </div>

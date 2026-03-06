@@ -1,0 +1,27 @@
+<nav>
+  <span><button (click)="active = `calc`">calc</button></span>
+  <span><button (click)="active = `easychat`">easycaht</button></span>
+  <span><button (click)="active = `hardgpt`">hard chat</button></span>
+  <span><button (click)="active = `catalog`">catalog</button></span>
+  <span><button (click)="active = `calorizate`">calorizate</button></span>
+</nav>
+<div id="mainfunc">
+  @switch (active) {
+    @case ('calc') {
+      <app-calc></app-calc>
+    }
+    @case ('easychat') {
+      <app-easechat></app-easechat>
+    }
+    @case ('hardgpt') {
+      <app-hardchat></app-hardchat>
+    }
+    @case ('catalog') {
+      <app-catalog></app-catalog>
+    }
+    @case ('calorizate') {
+      <app-calorizate></app-calorizate>
+    }
+  }
+</div>
+<div></div>

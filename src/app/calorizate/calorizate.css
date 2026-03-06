@@ -1,0 +1,111 @@
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .coffee-icon {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .note {
+            text-align: right;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .nutrition-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .nutrition-table thead {
+            background-color: #f5f5f5;
+        }
+
+        .nutrition-table th {
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            color: #4CAF50;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .nutrition-table th.sortable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nutrition-table th.sortable::after {
+            content: '▲';
+            position: absolute;
+            right: 5px;
+            font-size: 10px;
+            color: #999;
+        }
+
+        .nutrition-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nutrition-table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .nutrition-table tbody tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .product-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4CAF50;
+        }
+
+        .product-icon {
+            width: 20px;
+            height: 20px;
+            font-size: 16px;
+        }
+
+        .nutrition-table td:not(:first-child) {
+            text-align: left;
+            color: #333;
+        }
+
+        .nutrition-value {
+            font-weight: 500;
+        }

@@ -1,0 +1,140 @@
+<div class="ssd-list">
+  <div class="add-ssd-container">
+    <button class="add-ssd-btn" (click)="toggleForm()">
+      <span>+ Добавить SSD</span>
+    </button>
+
+    <div class="add-ssd-form" [class.active]="isFormOpen">
+      <div class="form-header">
+        <h3>Добавить новый SSD</h3>
+        <button class="close-btn" (click)="toggleForm()">×</button>
+      </div>
+      <form class="form-body" (ngSubmit)="addnewssd()">
+        
+        <div class="form-group">
+          <label class="form-label">Название</label>
+          <input type="text" class="form-input" name="newname" [(ngModel)]="newname" placeholder="SSD Kingston KC3000 2TB">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Цена (₽)</label>
+
+          <input type="text" class="form-input" name="newprice" [(ngModel)]="newprice" placeholder="1739.82">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Объем</label>
+         
+          <select class="form-select" name="newvolume" [(ngModel)]="newvolume">
+           <option value="128">128 ГБ</option>
+<option value="256">256 ГБ</option>
+<option value="512">512 ГБ</option>
+<option value="1024">1 ТБ (1024 ГБ)</option>
+<option value="1152">1152 ГБ</option>
+<option value="1280">1280 ГБ</option>
+<option value="1408">1408 ГБ</option>
+<option value="1536">1.5 ТБ (1536 ГБ)</option>
+<option value="1664">1664 ГБ</option>
+<option value="1792">1792 ГБ</option>
+<option value="1920">1920 ГБ</option>
+<option value="2048">2 ТБ (2048 ГБ)</option>
+<option value="2176">2176 ГБ</option>
+<option value="2304">2304 ГБ</option>
+<option value="2432">2432 ГБ</option>
+<option value="2560">2.5 ТБ (2560 ГБ)</option>
+<option value="2688">2688 ГБ</option>
+<option value="2816">2816 ГБ</option>
+<option value="2944">2944 ГБ</option>
+<option value="3072">3 ТБ (3072 ГБ)</option>
+<option value="3200">3200 ГБ</option>
+<option value="3328">3328 ГБ</option>
+<option value="3456">3456 ГБ</option>
+<option value="3584">3.5 ТБ (3584 ГБ)</option>
+<option value="3712">3712 ГБ</option>
+<option value="3840">3840 ГБ</option>
+<option value="3968">3968 ГБ</option>
+<option value="4096">4 ТБ (4096 ГБ)</option>
+<option value="4224">4224 ГБ</option>
+<option value="4352">4352 ГБ</option>
+<option value="4480">4480 ГБ</option>
+<option value="4608">4.5 ТБ (4608 ГБ)</option>
+<option value="4736">4736 ГБ</option>
+<option value="4864">4864 ГБ</option>
+<option value="4992">4992 ГБ</option>
+<option value="5120">5 ТБ (5120 ГБ)</option>
+<option value="5248">5248 ГБ</option>
+<option value="5376">5376 ГБ</option>
+<option value="5504">5504 ГБ</option>
+<option value="5632">5.5 ТБ (5632 ГБ)</option>
+<option value="5760">5760 ГБ</option>
+<option value="5888">5888 ГБ</option>
+<option value="6016">6016 ГБ</option>
+<option value="6144">6 ТБ (6144 ГБ)</option>
+<option value="6272">6272 ГБ</option>
+<option value="6400">6400 ГБ</option>
+<option value="6528">6528 ГБ</option>
+<option value="6656">6.5 ТБ (6656 ГБ)</option>
+<option value="6784">6784 ГБ</option>
+<option value="6912">6912 ГБ</option>
+<option value="7040">7040 ГБ</option>
+<option value="7168">7 ТБ (7168 ГБ)</option>
+<option value="7296">7296 ГБ</option>
+<option value="7424">7424 ГБ</option>
+<option value="7552">7552 ГБ</option>
+<option value="7680">7.5 ТБ (7680 ГБ)</option>
+<option value="7808">7808 ГБ</option>
+<option value="7936">7936 ГБ</option>
+<option value="8064">8064 ГБ</option>
+<option value="8192">8 ТБ (8192 ГБ)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Тип интерфейса (tysis)</label>
+          <input type="text" class="form-input" name="newtysis" [(ngModel)]="newtysis" placeholder="PCI Express 4.0 x4">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Контроллер (tcon)</label>
+          <input type="text" class="form-input" name="newtcon" [(ngModel)]="newtcon" placeholder="Phison PS5018-E18">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ссылка на аватар</label>
+    
+          <input type="text" class="form-input" name="newavatar" [(ngModel)]="newavatar">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="toggleForm()">Отмена</button>
+          
+          <button type="submit" class="btn-submit">Добавить</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  @for (item of arrayssd; track item.id) {
+  <div class="ssd-item">
+    <div class="ssd-image">
+      <img [src]="item.avatar"  />
+    </div>
+    <div class="ssd-info">
+      <h3 class="ssd-name">{{item.name}}</h3>
+      <div class="ssd-specs">
+        <div class="spec-item"><span class="spec-label">{{item.volume}} ГБ</span></div>
+        <div class="spec-item"><span class="spec-label">{{item.tysis}}</span></div>
+        <div class="spec-item"><span class="spec-label">{{item.tcon}}</span></div>
+      </div>
+    </div>
+    <div class="ssd-price-block">
+      <div class="price-container">
+        @if (item.price==0) {<span>нет в наличии</span>}@else { <span class="price">{{item.price}} ₽</span>}
+       
+      </div>
+      <button class="buy-btn"><span>В корзину</span></button>
+    </div>
+  </div>
+  }
+</div>
